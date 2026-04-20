@@ -1,0 +1,1591 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Crew Allowance Process Manual</title>
+<style>
+  :root {
+    /* Flight Crew - Dark Blue */
+    --fc: #0d1b2a;
+    --fc-mid: #1b3a5c;
+    --fc-light: #274060;
+    --fc-surface: #e3eaf2;
+    --fc-border: #6a8db5;
+    /* Cabin Crew - Dark Violet */
+    --cc: #2d1052;
+    --cc-mid: #4a2080;
+    --cc-light: #6b3fa0;
+    --cc-surface: #ede3f5;
+    --cc-border: #9a7cc4;
+    /* Both - Dark Green */
+    --both: #0b3d2e;
+    --both-mid: #145a3e;
+    --both-light: #1e7a54;
+    --both-surface: #dff0e8;
+    --both-border: #5aab82;
+    /* General */
+    --bg: #f2f4f7;
+    --text: #1a1a2e;
+    --mid: #556;
+    --border: #bcc8d4;
+    --surface: #eef1f5;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: var(--bg); color: var(--text); padding: 24px; font-size: 16px; }
+
+  h1 { text-align: center; font-size: 2.0rem; color: var(--fc); margin-bottom: 6px; letter-spacing: 0.5px; }
+  .header-wrap { position: relative; text-align: center; padding: 10px 0; }
+  .header-logo { position: absolute; left: 18px; top: 18px; height: 54px; }
+  .header-titles { text-align: center; }
+  .subtitle { text-align: center; font-size: 1.05rem; color: var(--mid); margin-bottom: 10px; }
+
+  /* Legend */
+  .legend { display: flex; justify-content: center; gap: 28px; margin-bottom: 22px; flex-wrap: wrap; }
+  .legend-item { display: flex; align-items: center; gap: 7px; font-size: 0.95rem; font-weight: 600; }
+  .legend-swatch { width: 18px; height: 18px; border-radius: 4px; }
+
+  /* Tabs */
+  .tab-bar { display: flex; max-width: 1200px; margin: 0 auto; gap: 0; flex-wrap: wrap; }
+  .tab-btn {
+    padding: 11px 22px; font-size: 0.95rem; font-weight: 600; cursor: pointer;
+    border: 2px solid var(--border); border-bottom: none;
+    border-radius: 10px 10px 0 0; background: #e4e8ed; color: #555;
+    transition: background 0.2s; white-space: nowrap;
+  }
+  .tab-btn.active { background: #fff; color: var(--fc); border-bottom: 2px solid #fff; margin-bottom: -2px; z-index: 2; }
+  .tab-btn:hover:not(.active) { background: #dce2e8; }
+  .tab-btn.t-fc.active { color: var(--fc); }
+  .tab-btn.t-cc.active { color: var(--cc); }
+  .tab-btn.t-both.active { color: var(--both); }
+
+  .tab-content { display: none; max-width: 1200px; margin: 0 auto; background: #fff; border: 2px solid var(--border); border-radius: 0 10px 10px 10px; padding: 28px; }
+  .tab-content.active { display: block; }
+
+  .flow-container { max-width: 1100px; margin: 0 auto; }
+
+  /* Section */
+  .section { margin-bottom: 32px; page-break-inside: avoid; }
+  .section-title {
+    font-size: 1.2rem; font-weight: 700; padding: 13px 22px;
+    border-radius: 10px 10px 0 0; color: #fff;
+  }
+  .section-title.fc-title { background: var(--fc); }
+  .section-title.fc-title2 { background: var(--fc-mid); }
+  .section-title.cc-title { background: var(--cc); }
+  .section-title.cc-title2 { background: var(--cc-mid); }
+  .section-title.both-title { background: var(--both); }
+  .section-title.both-title2 { background: var(--both-mid); }
+
+  .section-body {
+    border: 2px solid var(--border); border-top: none; border-radius: 0 0 10px 10px;
+    padding: 22px 24px; background: #fff;
+  }
+  .section-body.fc-body { border-color: var(--fc-border); }
+  .section-body.cc-body { border-color: var(--cc-border); }
+  .section-body.both-body { border-color: var(--both-border); }
+
+  /* Flowchart nodes */
+  .flow { display: flex; flex-direction: column; align-items: center; gap: 0; }
+
+  .arrow { width: 2px; height: 22px; background: #888; position: relative; }
+  .arrow::after { content: ''; position: absolute; bottom: -5px; left: -5px; border-left: 6px solid transparent; border-right: 6px solid transparent; border-top: 7px solid #888; }
+  .arrow.fc-arr { background: var(--fc-light); }
+  .arrow.fc-arr::after { border-top-color: var(--fc-light); }
+  .arrow.cc-arr { background: var(--cc-light); }
+  .arrow.cc-arr::after { border-top-color: var(--cc-light); }
+  .arrow.both-arr { background: var(--both-light); }
+  .arrow.both-arr::after { border-top-color: var(--both-light); }
+
+  .node {
+    padding: 13px 22px; border-radius: 10px; text-align: center;
+    font-size: 1.0rem; line-height: 1.5; max-width: 600px; width: 100%;
+  }
+  .node.start-fc { background: var(--fc); color: #fff; border-radius: 28px; font-weight: 600; }
+  .node.start-cc { background: var(--cc); color: #fff; border-radius: 28px; font-weight: 600; }
+  .node.start-both { background: var(--both); color: #fff; border-radius: 28px; font-weight: 600; }
+  .node.decision-fc { background: var(--fc-surface); border: 2px solid var(--fc-mid); font-weight: 600; border-radius: 6px; position: relative; }
+  .node.decision-cc { background: var(--cc-surface); border: 2px solid var(--cc-mid); font-weight: 600; border-radius: 6px; position: relative; }
+  .node.decision-both { background: var(--both-surface); border: 2px solid var(--both-mid); font-weight: 600; border-radius: 6px; position: relative; }
+  .node.decision-fc::before, .node.decision-cc::before, .node.decision-both::before {
+    content: '◆'; position: absolute; left: 10px; top: 50%; transform: translateY(-50%); font-size: 1.1rem;
+  }
+  .node.decision-fc::before { color: var(--fc-light); }
+  .node.decision-cc::before { color: var(--cc-light); }
+  .node.decision-both::before { color: var(--both-light); }
+
+  .node.proc-fc { background: var(--fc-surface); border: 2px solid var(--fc-border); }
+  .node.proc-cc { background: var(--cc-surface); border: 2px solid var(--cc-border); }
+  .node.proc-both { background: var(--both-surface); border: 2px solid var(--both-border); }
+  .node.end-node { background: #f0f0f0; border: 2px solid #999; border-radius: 28px; font-weight: 600; }
+
+  /* Branch layout */
+  .branches { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; width: 100%; }
+  .branch { flex: 1; min-width: 200px; max-width: 340px; display: flex; flex-direction: column; align-items: center; gap: 0; }
+  .branch-label { font-size: 0.9rem; font-weight: 700; text-transform: uppercase; margin-bottom: 6px; letter-spacing: 0.5px; }
+  .branch-label.fc-lbl { color: var(--fc-mid); }
+  .branch-label.cc-lbl { color: var(--cc-mid); }
+  .branch-label.both-lbl { color: var(--both-mid); }
+  .branch .node { font-size: 0.95rem; padding: 10px 14px; }
+
+  .branch-arrow { width: 2px; height: 18px; position: relative; margin-bottom: 6px; background: #888; }
+  .branch-arrow::after { content: ''; position: absolute; bottom: -5px; left: -5px; border-left: 6px solid transparent; border-right: 6px solid transparent; border-top: 7px solid #888; }
+  .branch-arrow.fc-arr { background: var(--fc-light); }
+  .branch-arrow.fc-arr::after { border-top-color: var(--fc-light); }
+  .branch-arrow.cc-arr { background: var(--cc-light); }
+  .branch-arrow.cc-arr::after { border-top-color: var(--cc-light); }
+  .branch-arrow.both-arr { background: var(--both-light); }
+  .branch-arrow.both-arr::after { border-top-color: var(--both-light); }
+
+  /* Rate table */
+  .rate-table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 1.0rem; }
+  .rate-table th { color: #fff; padding: 9px 14px; text-align: left; font-size: 0.95rem; }
+  .rate-table th.fc-th { background: var(--fc); }
+  .rate-table th.cc-th { background: var(--cc); }
+  .rate-table th.both-th { background: var(--both); }
+  .rate-table td { padding: 8px 14px; border-bottom: 1px solid #ddd; }
+  .rate-table tr:nth-child(even) td { background: #f7f8fa; }
+  .rate-table .amt { font-weight: 700; text-align: right; white-space: nowrap; }
+  .rate-table .amt-fc { color: var(--fc); }
+  .rate-table .amt-cc { color: var(--cc); }
+  .rate-table .amt-both { color: var(--both); }
+  #summaryTable, #summaryTable th, #summaryTable td { border: 1px solid #c0c6cf; }
+
+  /* Two-col sim */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .two-col > div { border: 1px solid var(--fc-border); border-radius: 8px; padding: 14px; background: var(--fc-surface); }
+  .two-col h4 { font-size: 1.0rem; margin-bottom: 8px; color: var(--fc); }
+
+  .note { font-size: 0.9rem; color: var(--mid); font-style: italic; margin-top: 8px; }
+  .hl-fc { background: #d0ddef; padding: 2px 6px; border-radius: 4px; font-weight: 700; color: var(--fc); }
+  .hl-cc { background: #e0d0f0; padding: 2px 6px; border-radius: 4px; font-weight: 700; color: var(--cc); }
+  .hl-both { background: #c8e8d6; padding: 2px 6px; border-radius: 4px; font-weight: 700; color: var(--both); }
+
+  /* Settings panel */
+  .settings-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .settings-group { border: 1px solid var(--border); border-radius: 10px; padding: 18px; background: var(--surface); }
+  .settings-group h3 { font-size: 1.1rem; margin-bottom: 14px; border-bottom: 2px solid var(--border); padding-bottom: 8px; }
+  .settings-group.sg-fc h3 { color: var(--fc); }
+  .settings-group.sg-cc h3 { color: var(--cc); }
+  .settings-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--border); }
+  .settings-row:last-child { border-bottom: none; }
+  .settings-row label { font-size: 0.95rem; font-weight: 500; }
+  .settings-row input {
+    width: 110px; padding: 7px 10px; border: 2px solid var(--border); border-radius: 6px;
+    font-size: 1.0rem; text-align: right; background: #fff; font-weight: 600;
+  }
+  .settings-row input:focus { outline: none; border-color: var(--fc-light); }
+  .btn-group { margin-top: 20px; display: flex; gap: 12px; justify-content: flex-end; }
+  .btn { padding: 10px 24px; border: none; border-radius: 8px; font-size: 1.0rem; font-weight: 600; cursor: pointer; }
+  .btn-save { background: var(--fc); color: #fff; }
+  .btn-save:hover { background: var(--fc-mid); }
+  .btn-reset { background: #e4e8ed; color: #555; border: 2px solid var(--border); }
+  .btn-reset:hover { background: var(--border); }
+  .save-toast {
+    display: none; position: fixed; bottom: 30px; right: 30px;
+    background: var(--both); color: #fff; padding: 14px 24px; border-radius: 10px;
+    font-size: 1.0rem; font-weight: 600; z-index: 999; box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+  }
+
+  /* Night mode toggle */
+  .night-toggle {
+    position: absolute; right: 18px; top: 18px; background: none; border: 2px solid var(--border);
+    border-radius: 22px; padding: 6px 14px; cursor: pointer; font-size: 1.1rem;
+    display: flex; align-items: center; gap: 6px; color: var(--text); transition: all 0.3s;
+  }
+  .night-toggle:hover { background: var(--surface); }
+
+  /* Night mode overrides */
+  body.night-mode { --bg: #181a20; --text: #ffffff; --mid: #ccc; --border: #3a3d45; --surface: #23262e; }
+  body.night-mode { --fc-surface: #1a2433; --cc-surface: #211530; --both-surface: #132a20; }
+  body.night-mode { --fc: #6a9fd8; --fc-mid: #5b8ec0; --fc-light: #4a7db0; --fc-border: #4a6f8f; }
+  body.night-mode { --cc: #b080e0; --cc-mid: #9a6ac8; --cc-light: #8a5ab8; --cc-border: #7a5aaa; }
+  body.night-mode { --both: #5adb8a; --both-mid: #48c070; --both-light: #3aaa60; --both-border: #3a8a5a; }
+  body.night-mode .tab-btn { background: #2a2d35; color: #ccc; border-color: #3a3d45; }
+  body.night-mode .tab-btn.active { background: #23262e; color: #fff; border-bottom-color: #23262e; }
+  body.night-mode .tab-content { background: #23262e; border-color: #3a3d45; color: #fff; }
+  body.night-mode .section-body { background: #23262e; color: #fff; }
+  body.night-mode .section-title { color: #fff; }
+  body.night-mode .node { color: #fff; }
+  body.night-mode .node.decision-fc, body.night-mode .node.decision-cc, body.night-mode .node.decision-both { color: #fff; }
+  body.night-mode .node.proc-fc, body.night-mode .node.proc-cc, body.night-mode .node.proc-both { color: #fff; }
+  body.night-mode .branch-label { color: #fff !important; }
+  body.night-mode .rate-table td { border-bottom-color: #3a3d45; color: #fff; }
+  body.night-mode .rate-table tr:nth-child(even) td { background: #282b33; }
+  body.night-mode .note { color: #bbb; }
+  body.night-mode .node.end-node { background: #2a2d35; border-color: #555; color: #fff; }
+  body.night-mode .settings-group { background: #282b33; border-color: #3a3d45; color: #fff; }
+  body.night-mode .settings-group h3 { color: #fff; }
+  body.night-mode .settings-row label { color: #fff; }
+  body.night-mode .settings-row input { background: #1e2028; color: #fff; border-color: #3a3d45; }
+  body.night-mode .btn-reset { background: #2a2d35; color: #fff; border-color: #3a3d45; }
+  body.night-mode .night-toggle { border-color: #555; color: #fff; }
+  body.night-mode h1 { color: #fff; }
+  body.night-mode .subtitle { color: #ccc; }
+  body.night-mode .legend-item { color: #fff; }
+  body.night-mode footer { color: #999 !important; }
+  body.night-mode .hl-fc { background: #1a2a40; color: #fff; }
+  body.night-mode .hl-cc { background: #2a1a40; color: #fff; }
+  body.night-mode .hl-both { background: #1a3a28; color: #fff; }
+  body.night-mode .amt { color: #fff !important; }
+  body.night-mode .pa1-val { color: #fff; }
+  body.night-mode [data-office] { color: #fff; }
+  body.night-mode [data-cfg] { color: #fff; }
+  body.night-mode .two-col > div { background: #1a2433; border-color: #3a3d45; }
+  body.night-mode #summaryTable, body.night-mode #summaryTable th, body.night-mode #summaryTable td { border-color: #3a3d45; }
+
+  /* PDF download button */
+  .btn-pdf { background: #c0392b; color: #fff; }
+  .btn-pdf:hover { background: #a93226; }
+
+  @media print {
+    body { padding: 10px; }
+    .section { page-break-inside: avoid; }
+    .tab-bar { display: none; }
+    .tab-content { display: block !important; border: none; }
+    #settingsTab { display: none !important; }
+  }
+  /* Tablet */
+  @media (max-width: 900px) {
+    body { padding: 16px; }
+    .tab-content { padding: 20px; }
+    .node { max-width: 100%; }
+    .settings-grid { grid-template-columns: 1fr; }
+    .two-col { grid-template-columns: 1fr; }
+    h1 { font-size: 1.6rem; }
+  }
+  /* Phone */
+  @media (max-width: 700px) {
+    body { padding: 10px; font-size: 15px; }
+    h1 { font-size: 1.3rem; }
+    .subtitle { font-size: 0.9rem; }
+    .header-logo { height: 36px; left: 8px; top: 12px; }
+    .night-toggle { right: 8px; top: 12px; padding: 5px 10px; font-size: 0.95rem; }
+    .legend { gap: 14px; margin-bottom: 14px; }
+    .legend-item { font-size: 0.85rem; }
+    .tab-bar { gap: 0; }
+    .tab-btn { padding: 8px 10px; font-size: 0.78rem; flex: 1; text-align: center; min-width: 0; }
+    .tab-content { padding: 14px 10px; border-radius: 0 0 10px 10px; }
+    .section-title { font-size: 1.0rem; padding: 10px 14px; }
+    .section-body { padding: 14px 12px; }
+    .node { max-width: 100%; padding: 10px 12px; font-size: 0.9rem; }
+    .node.decision-fc::before, .node.decision-cc::before, .node.decision-both::before { left: 4px; font-size: 0.9rem; }
+    .branches { flex-direction: column; align-items: center; gap: 10px; }
+    .branch { max-width: 100%; min-width: 0; }
+    .branch .node { font-size: 0.85rem; padding: 8px 10px; }
+    .rate-table { font-size: 0.85rem; }
+    .rate-table th, .rate-table td { padding: 6px 8px; }
+    .settings-grid { grid-template-columns: 1fr; }
+    .settings-group { padding: 12px; }
+    .settings-row { flex-direction: column; align-items: flex-start; gap: 6px; }
+    .settings-row input { width: 100%; }
+    .two-col { grid-template-columns: 1fr; }
+    .btn-group { flex-direction: column; }
+    .btn { width: 100%; text-align: center; }
+  }
+  /* Very small phones */
+  @media (max-width: 400px) {
+    body { padding: 6px; }
+    h1 { font-size: 1.1rem; }
+    .header-logo { height: 28px; }
+    .tab-btn { padding: 6px 6px; font-size: 0.72rem; }
+    .tab-content { padding: 10px 6px; }
+    .node { font-size: 0.82rem; padding: 8px 8px; }
+    .rate-table { font-size: 0.78rem; }
+    .rate-table th, .rate-table td { padding: 5px 5px; }
+  }
+
+</style>
+</head>
+<body>
+
+<div class="header-wrap">
+  <button class="night-toggle" id="nightToggle" onclick="toggleNight()" title="Toggle Night Mode">&#9790; Night</button>
+  <img class="header-logo" id="headerLogo" alt="Firefly" src="data:image/png;base64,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">
+  <div class="header-titles">
+    <h1>CREW ALLOWANCE PROCESS MANUAL</h1>
+    <p class="subtitle">Allowance Computation Reference &mdash; Flight Crew &amp; Cabin Crew</p>
+  </div>
+</div>
+
+<div class="legend">
+  <div class="legend-item"><div class="legend-swatch" style="background:var(--fc)"></div> Flight Crew</div>
+  <div class="legend-item"><div class="legend-swatch" style="background:var(--cc)"></div> Cabin Crew</div>
+  <div class="legend-item"><div class="legend-swatch" style="background:var(--both)"></div> Both</div>
+</div>
+
+<!-- TAB BAR -->
+<div class="tab-bar">
+  <div class="tab-btn active" onclick="switchTab('all')">All Allowances</div>
+  <div class="tab-btn t-fc" onclick="switchTab('fc')">Flight Crew Only</div>
+  <div class="tab-btn t-cc" onclick="switchTab('cc')">Cabin Crew Only</div>
+  <div class="tab-btn t-both" onclick="switchTab('both')">Both (FC &amp; CC)</div>
+  <div class="tab-btn" onclick="switchTab('settings')">Settings</div>
+</div>
+
+<!-- ============================================================ -->
+<!-- ALL ALLOWANCES TAB -->
+<!-- ============================================================ -->
+<div id="allTab" class="tab-content active">
+<div class="flow-container">
+
+<!-- 1. FLYING DUTY - BOTH -->
+<div class="section">
+  <div class="section-title both-title">1 &mdash; FLYING DUTY ALLOWANCE</div>
+  <div class="section-body both-body">
+    <div class="flow">
+      <div class="node start-both">CREW MEMBER COMPLETES A FLIGHT DUTY</div>
+      <div class="arrow both-arr"></div>
+      <div class="node proc-both" style="max-width:620px;">
+        <strong>PA1</strong> = Productivity Allowance (PA) + Productivity Incentive (PI)<br>
+        <em>Combined into a single payment called <span class="hl-both">PA1</span></em>
+      </div>
+      <div class="arrow both-arr"></div>
+      <div class="node decision-both">Is crew member FLIGHT CREW or CABIN CREW?</div>
+    </div>
+    <div class="branches" style="margin-top:14px;">
+      <div class="branch">
+        <div class="branch-arrow fc-arr"></div>
+        <div class="branch-label fc-lbl">Flight Crew</div>
+        <div class="node proc-fc">
+          <table class="rate-table">
+            <tr><th class="fc-th">Rank</th><th class="fc-th" style="text-align:right">Rate / hr</th></tr>
+            <tr><td>DFE (Flight Examiner)</td><td class="amt amt-fc">RM <span class="pa1-val" data-key="captain">270</span></td></tr>
+            <tr><td>FI (Flight Instructor)</td><td class="amt amt-fc">RM <span class="pa1-val" data-key="captain">270</span></td></tr>
+            <tr><td>Captain</td><td class="amt amt-fc">RM <span class="pa1-val" data-key="captain">270</span></td></tr>
+            <tr><td>First Officer (FO)</td><td class="amt amt-fc">RM <span class="pa1-val" data-key="fo">155</span></td></tr>
+            <tr><td>Second Officer (SO)</td><td class="amt amt-fc">RM <span class="pa1-val" data-key="so">90</span></td></tr>
+          </table>
+          <div class="note">Paid per hour of flying duty</div>
+        </div>
+      </div>
+      <div class="branch">
+        <div class="branch-arrow cc-arr"></div>
+        <div class="branch-label cc-lbl">Cabin Crew</div>
+        <div class="node decision-cc" style="margin-bottom:10px;">Total monthly flying hours &ge; 80?</div>
+        <div class="branch-arrow cc-arr"></div>
+        <div class="node proc-cc">
+          <table class="rate-table">
+            <tr><th class="cc-th">Rank</th><th class="cc-th" style="text-align:right">&lt; 80 hrs</th><th class="cc-th" style="text-align:right">&ge; 80 hrs</th></tr>
+            <tr><td>IFS / ICC</td><td class="amt amt-cc">RM <span class="pa1-val" data-key="icc">49</span>/hr</td><td class="amt amt-cc">RM <span class="pa1-val" data-key="icc_above">59</span>/hr</td></tr>
+            <tr><td>Cabin Crew (CC)</td><td class="amt amt-cc">RM <span class="pa1-val" data-key="cc">44</span>/hr</td><td class="amt amt-cc">RM <span class="pa1-val" data-key="cc_above">50</span>/hr</td></tr>
+          </table>
+          <div class="note">Tiered rate based on monthly accumulated hours</div>
+        </div>
+        <div class="branch-arrow cc-arr"></div>
+        <div class="node decision-cc" style="margin-bottom:10px;">Is IFS assigned as Inflight Checker?</div>
+        <div class="branch-arrow cc-arr"></div>
+        <div class="node proc-cc">
+          <strong>Yes &mdash;</strong> Additional <span class="hl-cc">1 hour block time</span> added to the sector<br>
+          = <strong>+1 hour PA1</strong> at IFS rate per sector checked
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 2. SIMULATOR - FC ONLY -->
+<div class="section">
+  <div class="section-title fc-title">2 &mdash; SIMULATOR DUTY ALLOWANCE (Flight Crew Only)</div>
+  <div class="section-body fc-body">
+    <div class="flow">
+      <div class="node start-fc">FLIGHT CREW ASSIGNED TO SIMULATOR SESSION</div>
+      <div class="arrow fc-arr"></div>
+      <div class="node decision-fc">What is the crew member's role &amp; capacity?</div>
+      <div class="arrow fc-arr"></div>
+    </div>
+    <div class="two-col" style="margin-top:4px;">
+      <div>
+        <h4>Conducting the Session (Instructor / Examiner)</h4>
+        <table class="rate-table">
+          <tr><th class="fc-th">Role</th><th class="fc-th" style="text-align:right">Rate / hr</th></tr>
+          <tr><td>DFE (Examiner)</td><td class="amt amt-fc">RM <span class="pa1-val" data-key="captain">270</span> + RM <span data-cfg="sim_dfe_extra">150</span></td></tr>
+          <tr><td>FI (Instructor &mdash; conducting)</td><td class="amt amt-fc">RM <span class="pa1-val" data-key="captain">270</span> + RM <span data-cfg="sim_fi_extra">100</span></td></tr>
+        </table>
+        <div class="note">Both components paid per hour of sim session</div>
+      </div>
+      <div>
+        <h4>Attending as Trainee / Others</h4>
+        <table class="rate-table">
+          <tr><th class="fc-th">Role</th><th class="fc-th" style="text-align:right">Rate</th></tr>
+          <tr><td>DFE / FI / Captain / FO / SO</td><td class="amt amt-fc">RM <span data-cfg="sim_trainee_flat">100</span> / session</td></tr>
+        </table>
+        <div class="note">Flat rate per session for all trainees</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 3. PAXING - BOTH -->
+<div class="section">
+  <div class="section-title both-title2">3 &mdash; PAXING ALLOWANCE (PA1)</div>
+  <div class="section-body both-body">
+    <div class="flow">
+      <div class="node start-both">CREW MEMBER ASSIGNED A PAXING SECTOR</div>
+      <div class="arrow both-arr"></div>
+    </div>
+    <table class="rate-table" style="max-width:460px; margin:0 auto;">
+      <tr><th class="both-th">Rank / Position</th><th class="both-th" style="text-align:right">PA1 Rate</th></tr>
+      <tr><td>Captain</td><td class="amt amt-both">RM <span class="pa1-val" data-key="captain">270</span></td></tr>
+      <tr><td>First Officer (FO)</td><td class="amt amt-both">RM <span class="pa1-val" data-key="fo">155</span></td></tr>
+      <tr><td>Second Officer (SO)</td><td class="amt amt-both">RM <span class="pa1-val" data-key="so">90</span></td></tr>
+      <tr><td>IFS / ICC (Cabin)</td><td class="amt amt-both">RM <span class="pa1-val" data-key="icc">49</span></td></tr>
+      <tr><td>Cabin Crew (CC)</td><td class="amt amt-both">RM <span class="pa1-val" data-key="cc">44</span></td></tr>
+    </table>
+    <div class="note" style="text-align:center">Applies to both Flight Crew and Cabin Crew</div>
+  </div>
+</div>
+
+<!-- 4. DIVERSION / ATB - BOTH -->
+<div class="section">
+  <div class="section-title both-title">4 &mdash; DIVERSION &amp; AIR TURN BACK (ATB) ALLOWANCE</div>
+  <div class="section-body both-body">
+    <div class="flow">
+      <div class="node start-both">FLIGHT DIVERTS OR PERFORMS AIR TURN BACK</div>
+      <div class="arrow both-arr"></div>
+      <div class="node decision-both">Applies to both Flight Crew &amp; Cabin Crew</div>
+      <div class="arrow both-arr"></div>
+      <div class="node proc-both">
+        Pay = <span class="hl-both">Actual hours</span> of the diversion or ATB<br>
+        at the crew member's applicable flying duty rate
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 5. EXTENDED FDP - BOTH -->
+<div class="section">
+  <div class="section-title both-title2">5 &mdash; EXTENDED FLIGHT DUTY PERIOD (FDP) ALLOWANCE</div>
+  <div class="section-body both-body">
+    <div class="flow">
+      <div class="node start-both">FDP EXCEEDS PLANNED LIMIT</div>
+      <div class="arrow both-arr"></div>
+      <div class="node proc-both" style="max-width:640px;">
+        Extended hours <strong>rounded UP to the nearest full hour</strong><br>
+        Paid at applicable duty rate for both FC &amp; CC
+      </div>
+      <div class="arrow both-arr"></div>
+      <div class="node decision-both" style="max-width:640px;">Is crew member Cabin Crew?</div>
+    </div>
+    <div class="branches" style="margin-top:14px;">
+      <div class="branch">
+        <div class="branch-arrow fc-arr"></div>
+        <div class="branch-label fc-lbl">Flight Crew</div>
+        <div class="node proc-fc">
+          FDP extension = actual extension<br>
+          Pay from the moment FDP limit is exceeded
+        </div>
+      </div>
+      <div class="branch">
+        <div class="branch-arrow cc-arr"></div>
+        <div class="branch-label cc-lbl">Cabin Crew</div>
+        <div class="node proc-cc">
+          CC FDP Limit = <strong>FC FDP Limit + 1 hour</strong><br><br>
+          CC FDP Extension = FC FDP Extension <strong>&minus; 1 hour</strong><br><br>
+          CC payment starts at <span class="hl-cc">1 hour 01 min</span> past FC FDP limit<br><br>
+          <em>If result is negative &rarr; <strong>Not Applicable</strong></em>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 6. RETURN TO CHOCK - BOTH -->
+<div class="section">
+  <div class="section-title both-title">6 &mdash; RETURN TO CHOCK ALLOWANCE</div>
+  <div class="section-body both-body">
+    <div class="flow">
+      <div class="node start-both">AIRCRAFT RETURNS TO CHOCK AFTER DUTY</div>
+      <div class="arrow both-arr"></div>
+      <div class="node proc-both">
+        Both Flight Crew &amp; Cabin Crew<br>
+        Paid at <span class="hl-both">actual hours</span> of the return-to-chock period
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 7. LAYOVER - CC ONLY -->
+<div class="section">
+  <div class="section-title cc-title">7 &mdash; LAYOVER ALLOWANCE (Cabin Crew Only)</div>
+  <div class="section-body cc-body">
+    <div class="flow">
+      <div class="node start-cc">CABIN CREW ON LAYOVER (BASE OR NON-BASE)</div>
+      <div class="arrow cc-arr"></div>
+      <div class="node decision-cc">Is layover duration &gt; 3 hours?</div>
+    </div>
+    <div class="branches" style="margin-top:14px;">
+      <div class="branch">
+        <div class="branch-arrow cc-arr"></div>
+        <div class="branch-label cc-lbl">Yes (&gt; 3 hrs)</div>
+        <div class="node proc-cc">
+          Flat rate: <span class="hl-cc">RM <span data-cfg="layover">100</span></span><br>
+          <em>Regardless of base or non-base</em>
+        </div>
+      </div>
+      <div class="branch">
+        <div class="branch-arrow cc-arr"></div>
+        <div class="branch-label cc-lbl">No (&le; 3 hrs)</div>
+        <div class="node end-node">No layover allowance payable</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 8. NIGHT STOP - BOTH -->
+<div class="section">
+  <div class="section-title both-title2">8 &mdash; NIGHT STOP ALLOWANCE (Flight Crew &amp; Cabin Crew)</div>
+  <div class="section-body both-body">
+    <div class="flow">
+      <div class="node start-both">CREW MEMBER ON NIGHT STOP</div>
+      <div class="arrow both-arr"></div>
+      <div class="node proc-both" style="max-width:620px;">
+        <strong>Night Stop Definition:</strong><br>
+        Crosses <span class="hl-both">one local night</span> OR whenever the company provides a hotel for a given period
+      </div>
+      <div class="arrow both-arr"></div>
+      <div class="node decision-both">Where is the night stop?</div>
+    </div>
+    <div class="branches" style="margin-top:14px;">
+      <div class="branch">
+        <div class="branch-arrow both-arr"></div>
+        <div class="branch-label both-lbl">Malaysia (Domestic)</div>
+        <div class="node proc-both"><span class="hl-both">RM <span data-cfg="nightstop_my">130</span></span> per night stop</div>
+      </div>
+      <div class="branch">
+        <div class="branch-arrow both-arr"></div>
+        <div class="branch-label both-lbl">South East Asia (International)</div>
+        <div class="node proc-both"><span class="hl-both">RM <span data-cfg="nightstop_sea">420</span></span> per night stop</div>
+      </div>
+      <div class="branch">
+        <div class="branch-arrow both-arr"></div>
+        <div class="branch-label both-lbl">Other Destination</div>
+        <div class="node proc-both">Refer <span class="hl-both">Night Stop Allowance Table</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 9. GROUND CLASS - BOTH -->
+<div class="section">
+  <div class="section-title both-title2">9 &mdash; GROUND CLASS ALLOWANCE (Standardised)</div>
+  <div class="section-body both-body">
+    <div class="flow">
+      <div class="node start-both">INSTRUCTOR CONDUCTS A GROUND CLASS</div>
+      <div class="arrow both-arr"></div>
+      <div class="node decision-both">Is the instructor Flight Crew or Cabin Crew?</div>
+    </div>
+    <div class="branches" style="margin-top:14px;">
+      <div class="branch">
+        <div class="branch-arrow fc-arr"></div>
+        <div class="branch-label fc-lbl">Flight Crew Instructor</div>
+        <div class="node proc-fc"><span class="hl-fc">RM <span data-cfg="class_fc">700</span></span> per class</div>
+      </div>
+      <div class="branch">
+        <div class="branch-arrow cc-arr"></div>
+        <div class="branch-label cc-lbl">Cabin Crew Instructor</div>
+        <div class="node proc-cc"><span class="hl-cc">RM <span data-cfg="class_cc">300</span></span> per class</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 10. OFFICE DUTY - BOTH -->
+<div class="section">
+  <div class="section-title both-title">10 &mdash; OFFICE DUTY ALLOWANCE (Standardised)</div>
+  <div class="section-body both-body">
+    <div class="flow">
+      <div class="node start-both">CREW MEMBER ASSIGNED OFFICE DUTY</div>
+      <div class="arrow both-arr"></div>
+      <div class="node decision-both">Is crew member Flight Crew or Cabin Crew?</div>
+    </div>
+    <div class="branches" style="margin-top:14px;">
+      <div class="branch">
+        <div class="branch-arrow fc-arr"></div>
+        <div class="branch-label fc-lbl">Flight Crew</div>
+        <div class="node proc-fc">
+          <strong>PA1 &times; 4 hours</strong> per day<br><br>
+          <table class="rate-table">
+            <tr><th class="fc-th">Rank</th><th class="fc-th" style="text-align:right">Per Day</th></tr>
+            <tr><td>Captain</td><td class="amt amt-fc" data-office="captain">RM 1,080</td></tr>
+            <tr><td>FO</td><td class="amt amt-fc" data-office="fo">RM 620</td></tr>
+            <tr><td>SO</td><td class="amt amt-fc" data-office="so">RM 360</td></tr>
+          </table>
+          Max claimable: <span class="hl-fc"><span data-cfg="fc_max_days">7</span> days</span>
+        </div>
+      </div>
+      <div class="branch">
+        <div class="branch-arrow cc-arr"></div>
+        <div class="branch-label cc-lbl">Cabin Crew</div>
+        <div class="node proc-cc">
+          Flat rate: <span class="hl-cc">RM <span data-cfg="office_cc">300</span> / day</span><br><br>
+          Max claimable: <span class="hl-cc"><span data-cfg="cc_max_days">8</span> days</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 11. LINE TRAINING / CHECK / ENDORSEMENT / ROUTE QUAL - FC ONLY -->
+<div class="section">
+  <div class="section-title fc-title">11 &mdash; LINE TRAINING / LINE CHECK / ENDORSEMENT / ROUTE QUALIFICATION (Flight Crew Only)</div>
+  <div class="section-body fc-body">
+    <div class="flow">
+      <div class="node start-fc">FLIGHT CREW ASSIGNED LINE TRAINING, LINE CHECK, ENDORSEMENT OR ROUTE QUALIFICATION</div>
+      <div class="arrow fc-arr"></div>
+      <div class="node decision-fc">What is the crew member's role &amp; capacity?</div>
+      <div class="arrow fc-arr"></div>
+    </div>
+    <div class="two-col" style="margin-top:4px;">
+      <div>
+        <h4>Conducting the Session (Instructor / Examiner)</h4>
+        <table class="rate-table">
+          <tr><th class="fc-th">Role</th><th class="fc-th" style="text-align:right">Rate / hr</th></tr>
+          <tr><td>DFE (Examiner)</td><td class="amt amt-fc">RM <span class="pa1-val" data-key="captain">270</span> + RM <span data-cfg="line_dfe_extra">150</span></td></tr>
+          <tr><td>FI (Instructor &mdash; conducting)</td><td class="amt amt-fc">RM <span class="pa1-val" data-key="captain">270</span> + RM <span data-cfg="line_fi_extra">100</span></td></tr>
+        </table>
+        <div class="note">Both components paid per hour of duty</div>
+      </div>
+      <div>
+        <h4>Attending as Trainee</h4>
+        <table class="rate-table">
+          <tr><th class="fc-th">Rank</th><th class="fc-th" style="text-align:right">PA1 Rate / hr</th></tr>
+          <tr><td>DFE (Flight Examiner)</td><td class="amt amt-fc">RM <span class="pa1-val" data-key="captain">270</span></td></tr>
+          <tr><td>FI (Flight Instructor)</td><td class="amt amt-fc">RM <span class="pa1-val" data-key="captain">270</span></td></tr>
+          <tr><td>Captain</td><td class="amt amt-fc">RM <span class="pa1-val" data-key="captain">270</span></td></tr>
+          <tr><td>First Officer (FO)</td><td class="amt amt-fc">RM <span class="pa1-val" data-key="fo">155</span></td></tr>
+          <tr><td>Second Officer (SO)</td><td class="amt amt-fc">RM <span class="pa1-val" data-key="so">90</span></td></tr>
+        </table>
+        <div class="note">Trainee paid PA1 by rank per hour</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SUMMARY -->
+<div class="section">
+  <div class="section-title" style="background:var(--fc);">QUICK REFERENCE SUMMARY</div>
+  <div class="section-body">
+    <table class="rate-table" id="summaryTable">
+      <tr>
+        <th style="background:var(--fc)" rowspan="2">Allowance Type</th>
+        <th style="background:var(--fc)" colspan="5">Flight Crew</th>
+        <th style="background:var(--cc)" colspan="2">Cabin Crew</th>
+      </tr>
+      <tr>
+        <th style="background:var(--fc-mid)">DFE</th>
+        <th style="background:var(--fc-mid)">FI</th>
+        <th style="background:var(--fc-mid)">Captain</th>
+        <th style="background:var(--fc-mid)">FO</th>
+        <th style="background:var(--fc-mid)">SO</th>
+        <th style="background:var(--cc-mid)">IFS / ICC</th>
+        <th style="background:var(--cc-mid)">CC</th>
+      </tr>
+      <tr>
+        <td><strong>Flying Duty</strong></td>
+        <td class="amt amt-fc" colspan="3" style="text-align:center;"><span class="pa1-val" data-key="captain">270</span>/hr</td>
+        <td class="amt amt-fc"><span class="pa1-val" data-key="fo">155</span>/hr</td>
+        <td class="amt amt-fc"><span class="pa1-val" data-key="so">90</span>/hr</td>
+        <td class="amt amt-cc"><span class="pa1-val" data-key="icc">49</span> or <span class="pa1-val" data-key="icc_above">59</span></td>
+        <td class="amt amt-cc"><span class="pa1-val" data-key="cc">44</span> or <span class="pa1-val" data-key="cc_above">50</span></td>
+      </tr>
+      <tr>
+        <td><strong>Sim (Conducting)</strong></td>
+        <td class="amt amt-fc">PA1+<span data-cfg="sim_dfe_extra">150</span>/hr</td>
+        <td class="amt amt-fc">PA1+<span data-cfg="sim_fi_extra">100</span>/hr</td>
+        <td colspan="3" style="text-align:center; color:#999;">&mdash;</td>
+        <td colspan="2" style="text-align:center; color:#999;">&mdash;</td>
+      </tr>
+      <tr>
+        <td><strong>Sim (Trainee)</strong></td>
+        <td class="amt amt-fc" colspan="5" style="text-align:center;">RM <span data-cfg="sim_trainee_flat">100</span>/session</td>
+        <td colspan="2" style="text-align:center; color:#999;">&mdash;</td>
+      </tr>
+      <tr>
+        <td><strong>Line Trg/Chk (Conducting)</strong></td>
+        <td class="amt amt-fc">PA1+<span data-cfg="line_dfe_extra">150</span>/hr</td>
+        <td class="amt amt-fc">PA1+<span data-cfg="line_fi_extra">100</span>/hr</td>
+        <td colspan="3" style="text-align:center; color:#999;">&mdash;</td>
+        <td colspan="2" style="text-align:center; color:#999;">&mdash;</td>
+      </tr>
+      <tr>
+        <td><strong>Line Trg/Chk (Trainee)</strong></td>
+        <td class="amt amt-fc" colspan="3" style="text-align:center;"><span class="pa1-val" data-key="captain">270</span>/hr</td>
+        <td class="amt amt-fc"><span class="pa1-val" data-key="fo">155</span>/hr</td>
+        <td class="amt amt-fc"><span class="pa1-val" data-key="so">90</span>/hr</td>
+        <td colspan="2" style="text-align:center; color:#999;">&mdash;</td>
+      </tr>
+      <tr>
+        <td><strong>Paxing (PA1)</strong></td>
+        <td class="amt amt-fc" colspan="3" style="text-align:center;"><span class="pa1-val" data-key="captain">270</span></td>
+        <td class="amt amt-fc"><span class="pa1-val" data-key="fo">155</span></td>
+        <td class="amt amt-fc"><span class="pa1-val" data-key="so">90</span></td>
+        <td class="amt amt-cc"><span class="pa1-val" data-key="icc">49</span></td>
+        <td class="amt amt-cc"><span class="pa1-val" data-key="cc">44</span></td>
+      </tr>
+      <tr>
+        <td><strong>Diversion / ATB</strong></td>
+        <td colspan="7" style="text-align:center;">Actual hours at applicable rate</td>
+      </tr>
+      <tr>
+        <td><strong>Extended FDP</strong></td>
+        <td colspan="5" style="text-align:center;">Rounded up to nearest hour</td>
+        <td colspan="2" style="text-align:center;">FC ext &minus; 1hr (from 1:01)</td>
+      </tr>
+      <tr>
+        <td><strong>Return to Chock</strong></td>
+        <td colspan="7" style="text-align:center;">Actual hours at applicable rate</td>
+      </tr>
+      <tr>
+        <td><strong>Layover (&gt;3hrs)</strong></td>
+        <td colspan="5" style="text-align:center; color:#999;">&mdash;</td>
+        <td colspan="2" class="amt amt-cc" style="text-align:center;">RM <span data-cfg="layover">100</span> flat</td>
+      </tr>
+      <tr>
+        <td><strong>Night Stop (MY)</strong></td>
+        <td colspan="5" class="amt amt-fc" style="text-align:center;">RM <span data-cfg="nightstop_my">130</span></td>
+        <td colspan="2" class="amt amt-cc" style="text-align:center;">RM <span data-cfg="nightstop_my">130</span></td>
+      </tr>
+      <tr>
+        <td><strong>Night Stop (SEA)</strong></td>
+        <td colspan="5" class="amt amt-fc" style="text-align:center;">RM <span data-cfg="nightstop_sea">420</span></td>
+        <td colspan="2" class="amt amt-cc" style="text-align:center;">RM <span data-cfg="nightstop_sea">420</span></td>
+      </tr>
+      <tr>
+        <td><strong>Night Stop (Other)</strong></td>
+        <td colspan="7" style="text-align:center;">Refer Night Stop Allowance Table</td>
+      </tr>
+      <tr>
+        <td><strong>Ground Class</strong></td>
+        <td colspan="5" class="amt amt-fc" style="text-align:center;">RM <span data-cfg="class_fc">700</span>/class</td>
+        <td colspan="2" class="amt amt-cc" style="text-align:center;">RM <span data-cfg="class_cc">300</span>/class</td>
+      </tr>
+      <tr>
+        <td><strong>Office Duty</strong></td>
+        <td class="amt amt-fc" colspan="3" data-sumoffice="captain" style="text-align:center;">1,080/day</td>
+        <td class="amt amt-fc" style="text-align:center;" data-sumoffice="fo">620/day</td>
+        <td class="amt amt-fc" style="text-align:center;" data-sumoffice="so">360/day</td>
+        <td colspan="2" class="amt amt-cc" style="text-align:center;"><span data-cfg="office_cc">300</span>/day</td>
+      </tr>
+      <tr>
+        <td><strong>Office Max Days</strong></td>
+        <td colspan="5" style="text-align:center;"><span data-cfg="fc_max_days">7</span> days</td>
+        <td colspan="2" style="text-align:center;"><span data-cfg="cc_max_days">8</span> days</td>
+      </tr>
+    </table>
+    <div class="note" style="text-align:center; margin-top:10px;">All amounts in Malaysian Ringgit (RM). Cabin Crew flying rates are tiered: lower rate below 80 monthly hours, higher rate at 80+ hours.</div>
+  </div>
+</div>
+
+</div>
+</div><!-- /allTab -->
+
+<!-- ============================================================ -->
+<!-- FLIGHT CREW ONLY TAB -->
+<!-- ============================================================ -->
+<div id="fcTab" class="tab-content">
+<div class="flow-container">
+
+<div class="section">
+  <div class="section-title fc-title">FLYING DUTY ALLOWANCE &mdash; Flight Crew</div>
+  <div class="section-body fc-body">
+    <div class="flow">
+      <div class="node start-fc">FLIGHT CREW COMPLETES A FLIGHT DUTY</div>
+      <div class="arrow fc-arr"></div>
+      <div class="node proc-fc">
+        <table class="rate-table">
+          <tr><th class="fc-th">Rank</th><th class="fc-th" style="text-align:right">Rate / hr</th></tr>
+          <tr><td>DFE (Flight Examiner)</td><td class="amt amt-fc">RM <span class="pa1-val" data-key="captain">270</span></td></tr>
+          <tr><td>FI (Flight Instructor)</td><td class="amt amt-fc">RM <span class="pa1-val" data-key="captain">270</span></td></tr>
+          <tr><td>Captain</td><td class="amt amt-fc">RM <span class="pa1-val" data-key="captain">270</span></td></tr>
+          <tr><td>First Officer (FO)</td><td class="amt amt-fc">RM <span class="pa1-val" data-key="fo">155</span></td></tr>
+          <tr><td>Second Officer (SO)</td><td class="amt amt-fc">RM <span class="pa1-val" data-key="so">90</span></td></tr>
+        </table>
+        <div class="note">Paid per hour of flying duty</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-title fc-title2">SIMULATOR DUTY ALLOWANCE &mdash; Flight Crew</div>
+  <div class="section-body fc-body">
+    <div class="flow">
+      <div class="node start-fc">FLIGHT CREW ASSIGNED TO SIMULATOR SESSION</div>
+      <div class="arrow fc-arr"></div>
+      <div class="node decision-fc">What is the crew member's role &amp; capacity?</div>
+      <div class="arrow fc-arr"></div>
+    </div>
+    <div class="two-col" style="margin-top:4px;">
+      <div>
+        <h4>Conducting (Instructor / Examiner)</h4>
+        <table class="rate-table">
+          <tr><th class="fc-th">Role</th><th class="fc-th" style="text-align:right">Rate / hr</th></tr>
+          <tr><td>DFE (Examiner)</td><td class="amt amt-fc">RM <span class="pa1-val" data-key="captain">270</span> + RM <span data-cfg="sim_dfe_extra">150</span></td></tr>
+          <tr><td>FI (conducting)</td><td class="amt amt-fc">RM <span class="pa1-val" data-key="captain">270</span> + RM <span data-cfg="sim_fi_extra">100</span></td></tr>
+        </table>
+      </div>
+      <div>
+        <h4>Trainee / Others</h4>
+        <table class="rate-table">
+          <tr><th class="fc-th">Role</th><th class="fc-th" style="text-align:right">Rate</th></tr>
+          <tr><td>DFE / FI / Captain / FO / SO</td><td class="amt amt-fc">RM <span data-cfg="sim_trainee_flat">100</span> / session</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-title fc-title">PAXING (PA1) &mdash; Flight Crew</div>
+  <div class="section-body fc-body">
+    <div class="flow">
+      <div class="node start-fc">FLIGHT CREW ASSIGNED A PAXING SECTOR</div>
+      <div class="arrow fc-arr"></div>
+    </div>
+    <table class="rate-table" style="max-width:400px; margin:0 auto;">
+      <tr><th class="fc-th">Rank</th><th class="fc-th" style="text-align:right">PA1 Rate</th></tr>
+      <tr><td>Captain</td><td class="amt amt-fc">RM <span class="pa1-val" data-key="captain">270</span></td></tr>
+      <tr><td>First Officer (FO)</td><td class="amt amt-fc">RM <span class="pa1-val" data-key="fo">155</span></td></tr>
+      <tr><td>Second Officer (SO)</td><td class="amt amt-fc">RM <span class="pa1-val" data-key="so">90</span></td></tr>
+    </table>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-title fc-title2">EXTENDED FDP &mdash; Flight Crew</div>
+  <div class="section-body fc-body">
+    <div class="flow">
+      <div class="node start-fc">FDP EXCEEDS PLANNED LIMIT</div>
+      <div class="arrow fc-arr"></div>
+      <div class="node proc-fc">
+        Extended hours <strong>rounded UP to the nearest full hour</strong><br>
+        FDP extension = actual extension<br>
+        Pay from the moment FDP limit is exceeded
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-title fc-title">DIVERSION / ATB &mdash; Flight Crew</div>
+  <div class="section-body fc-body">
+    <div class="flow">
+      <div class="node start-fc">FLIGHT DIVERTS OR PERFORMS AIR TURN BACK</div>
+      <div class="arrow fc-arr"></div>
+      <div class="node proc-fc">Pay = <span class="hl-fc">Actual hours</span> at applicable flying duty rate</div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-title fc-title2">RETURN TO CHOCK &mdash; Flight Crew</div>
+  <div class="section-body fc-body">
+    <div class="flow">
+      <div class="node start-fc">AIRCRAFT RETURNS TO CHOCK</div>
+      <div class="arrow fc-arr"></div>
+      <div class="node proc-fc">Paid at <span class="hl-fc">actual hours</span> of the return-to-chock period</div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-title fc-title2">NIGHT STOP &mdash; Flight Crew</div>
+  <div class="section-body fc-body">
+    <div class="flow">
+      <div class="node start-fc">FLIGHT CREW ON NIGHT STOP</div>
+      <div class="arrow fc-arr"></div>
+      <div class="node proc-fc" style="max-width:620px;">
+        <strong>Night Stop Definition:</strong><br>
+        Crosses <span class="hl-fc">one local night</span> OR whenever the company provides a hotel for a given period
+      </div>
+      <div class="arrow fc-arr"></div>
+      <div class="node decision-fc">Where is the night stop?</div>
+    </div>
+    <div class="branches" style="margin-top:14px;">
+      <div class="branch">
+        <div class="branch-arrow fc-arr"></div>
+        <div class="branch-label fc-lbl">Malaysia (Domestic)</div>
+        <div class="node proc-fc"><span class="hl-fc">RM <span data-cfg="nightstop_my">130</span></span> per night stop</div>
+      </div>
+      <div class="branch">
+        <div class="branch-arrow fc-arr"></div>
+        <div class="branch-label fc-lbl">South East Asia (International)</div>
+        <div class="node proc-fc"><span class="hl-fc">RM <span data-cfg="nightstop_sea">420</span></span> per night stop</div>
+      </div>
+      <div class="branch">
+        <div class="branch-arrow fc-arr"></div>
+        <div class="branch-label fc-lbl">Other Destination</div>
+        <div class="node proc-fc">Refer <span class="hl-fc">Night Stop Allowance Table</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-title fc-title">GROUND CLASS &mdash; Flight Crew Instructor</div>
+  <div class="section-body fc-body">
+    <div class="flow">
+      <div class="node start-fc">FC INSTRUCTOR CONDUCTS A GROUND CLASS</div>
+      <div class="arrow fc-arr"></div>
+      <div class="node proc-fc"><span class="hl-fc">RM <span data-cfg="class_fc">700</span></span> per class</div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-title fc-title2">OFFICE DUTY &mdash; Flight Crew</div>
+  <div class="section-body fc-body">
+    <div class="flow">
+      <div class="node start-fc">FLIGHT CREW ON OFFICE DUTY</div>
+      <div class="arrow fc-arr"></div>
+      <div class="node proc-fc">
+        <strong>PA1 &times; 4 hours</strong> per day<br><br>
+        <table class="rate-table">
+          <tr><th class="fc-th">Rank</th><th class="fc-th" style="text-align:right">Per Day</th></tr>
+          <tr><td>Captain</td><td class="amt amt-fc" data-office="captain">RM 1,080</td></tr>
+          <tr><td>FO</td><td class="amt amt-fc" data-office="fo">RM 620</td></tr>
+          <tr><td>SO</td><td class="amt amt-fc" data-office="so">RM 360</td></tr>
+        </table>
+        Max claimable: <span class="hl-fc"><span data-cfg="fc_max_days">7</span> days</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-title fc-title">LINE TRAINING / LINE CHECK / ENDORSEMENT / ROUTE QUALIFICATION &mdash; Flight Crew</div>
+  <div class="section-body fc-body">
+    <div class="flow">
+      <div class="node start-fc">FLIGHT CREW ASSIGNED LINE TRAINING, LINE CHECK, ENDORSEMENT OR ROUTE QUALIFICATION</div>
+      <div class="arrow fc-arr"></div>
+      <div class="node decision-fc">What is the crew member's role &amp; capacity?</div>
+      <div class="arrow fc-arr"></div>
+    </div>
+    <div class="two-col" style="margin-top:4px;">
+      <div>
+        <h4>Conducting (Instructor / Examiner)</h4>
+        <table class="rate-table">
+          <tr><th class="fc-th">Role</th><th class="fc-th" style="text-align:right">Rate / hr</th></tr>
+          <tr><td>DFE (Examiner)</td><td class="amt amt-fc">RM <span class="pa1-val" data-key="captain">270</span> + RM <span data-cfg="line_dfe_extra">150</span></td></tr>
+          <tr><td>FI (conducting)</td><td class="amt amt-fc">RM <span class="pa1-val" data-key="captain">270</span> + RM <span data-cfg="line_fi_extra">100</span></td></tr>
+        </table>
+      </div>
+      <div>
+        <h4>Trainee (PA1 by Rank)</h4>
+        <table class="rate-table">
+          <tr><th class="fc-th">Rank</th><th class="fc-th" style="text-align:right">PA1 Rate / hr</th></tr>
+          <tr><td>DFE / FI / Captain</td><td class="amt amt-fc">RM <span class="pa1-val" data-key="captain">270</span></td></tr>
+          <tr><td>First Officer (FO)</td><td class="amt amt-fc">RM <span class="pa1-val" data-key="fo">155</span></td></tr>
+          <tr><td>Second Officer (SO)</td><td class="amt amt-fc">RM <span class="pa1-val" data-key="so">90</span></td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div>
+</div><!-- /fcTab -->
+
+<!-- ============================================================ -->
+<!-- CABIN CREW ONLY TAB -->
+<!-- ============================================================ -->
+<div id="ccTab" class="tab-content">
+<div class="flow-container">
+
+<div class="section">
+  <div class="section-title cc-title">FLYING DUTY ALLOWANCE &mdash; Cabin Crew</div>
+  <div class="section-body cc-body">
+    <div class="flow">
+      <div class="node start-cc">CABIN CREW COMPLETES A FLIGHT DUTY</div>
+      <div class="arrow cc-arr"></div>
+      <div class="node decision-cc">Total monthly flying hours &ge; 80?</div>
+      <div class="arrow cc-arr"></div>
+      <div class="node proc-cc">
+        <table class="rate-table">
+          <tr><th class="cc-th">Rank</th><th class="cc-th" style="text-align:right">&lt; 80 hrs</th><th class="cc-th" style="text-align:right">&ge; 80 hrs</th></tr>
+          <tr><td>IFS / ICC</td><td class="amt amt-cc">RM <span class="pa1-val" data-key="icc">49</span>/hr</td><td class="amt amt-cc">RM <span class="pa1-val" data-key="icc_above">59</span>/hr</td></tr>
+          <tr><td>Cabin Crew (CC)</td><td class="amt amt-cc">RM <span class="pa1-val" data-key="cc">44</span>/hr</td><td class="amt amt-cc">RM <span class="pa1-val" data-key="cc_above">50</span>/hr</td></tr>
+        </table>
+        <div class="note">Tiered rate based on monthly accumulated hours</div>
+      </div>
+      <div class="arrow cc-arr"></div>
+      <div class="node decision-cc">Is IFS assigned as Inflight Checker?</div>
+      <div class="arrow cc-arr"></div>
+      <div class="node proc-cc">
+        <strong>Yes &mdash;</strong> Additional <span class="hl-cc">1 hour block time</span> added to the sector<br>
+        = <strong>+1 hour PA1</strong> at IFS rate per sector checked
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-title cc-title2">PAXING (PA1) &mdash; Cabin Crew</div>
+  <div class="section-body cc-body">
+    <div class="flow">
+      <div class="node start-cc">CABIN CREW ASSIGNED A PAXING SECTOR</div>
+      <div class="arrow cc-arr"></div>
+    </div>
+    <table class="rate-table" style="max-width:400px; margin:0 auto;">
+      <tr><th class="cc-th">Position</th><th class="cc-th" style="text-align:right">PA1 Rate</th></tr>
+      <tr><td>IFS / ICC</td><td class="amt amt-cc">RM <span class="pa1-val" data-key="icc">49</span></td></tr>
+      <tr><td>Cabin Crew (CC)</td><td class="amt amt-cc">RM <span class="pa1-val" data-key="cc">44</span></td></tr>
+    </table>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-title cc-title">EXTENDED FDP &mdash; Cabin Crew</div>
+  <div class="section-body cc-body">
+    <div class="flow">
+      <div class="node start-cc">FDP EXCEEDS PLANNED LIMIT</div>
+      <div class="arrow cc-arr"></div>
+      <div class="node proc-cc">
+        Extended hours <strong>rounded UP to the nearest full hour</strong><br><br>
+        CC FDP Limit = <strong>FC FDP Limit + 1 hour</strong><br>
+        CC FDP Extension = FC FDP Extension <strong>&minus; 1 hour</strong><br><br>
+        CC payment starts at <span class="hl-cc">1 hour 01 min</span> past FC FDP limit<br>
+        <em>If result is negative &rarr; <strong>Not Applicable</strong></em>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-title cc-title2">DIVERSION / ATB &mdash; Cabin Crew</div>
+  <div class="section-body cc-body">
+    <div class="flow">
+      <div class="node start-cc">FLIGHT DIVERTS OR AIR TURN BACK</div>
+      <div class="arrow cc-arr"></div>
+      <div class="node proc-cc">Pay = <span class="hl-cc">Actual hours</span> at applicable flying duty rate</div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-title cc-title">RETURN TO CHOCK &mdash; Cabin Crew</div>
+  <div class="section-body cc-body">
+    <div class="flow">
+      <div class="node start-cc">AIRCRAFT RETURNS TO CHOCK</div>
+      <div class="arrow cc-arr"></div>
+      <div class="node proc-cc">Paid at <span class="hl-cc">actual hours</span> of the return-to-chock period</div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-title cc-title2">LAYOVER ALLOWANCE &mdash; Cabin Crew Only</div>
+  <div class="section-body cc-body">
+    <div class="flow">
+      <div class="node start-cc">CABIN CREW ON LAYOVER (BASE OR NON-BASE)</div>
+      <div class="arrow cc-arr"></div>
+      <div class="node decision-cc">Is layover duration &gt; 3 hours?</div>
+    </div>
+    <div class="branches" style="margin-top:14px;">
+      <div class="branch">
+        <div class="branch-arrow cc-arr"></div>
+        <div class="branch-label cc-lbl">Yes (&gt; 3 hrs)</div>
+        <div class="node proc-cc">Flat rate: <span class="hl-cc">RM <span data-cfg="layover">100</span></span></div>
+      </div>
+      <div class="branch">
+        <div class="branch-arrow cc-arr"></div>
+        <div class="branch-label cc-lbl">No (&le; 3 hrs)</div>
+        <div class="node end-node">No layover allowance payable</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-title cc-title">NIGHT STOP ALLOWANCE &mdash; Cabin Crew Only</div>
+  <div class="section-body cc-body">
+    <div class="flow">
+      <div class="node start-cc">CABIN CREW ON NIGHT STOP</div>
+      <div class="arrow cc-arr"></div>
+      <div class="node proc-cc" style="max-width:620px;">
+        <strong>Night Stop Definition:</strong><br>
+        Crosses <span class="hl-cc">one local night</span> OR whenever the company provides a hotel for a given period
+      </div>
+      <div class="arrow cc-arr"></div>
+      <div class="node decision-cc">Where is the night stop?</div>
+    </div>
+    <div class="branches" style="margin-top:14px;">
+      <div class="branch">
+        <div class="branch-arrow cc-arr"></div>
+        <div class="branch-label cc-lbl">Malaysia (Domestic)</div>
+        <div class="node proc-cc"><span class="hl-cc">RM <span data-cfg="nightstop_my">130</span></span> per night stop</div>
+      </div>
+      <div class="branch">
+        <div class="branch-arrow cc-arr"></div>
+        <div class="branch-label cc-lbl">South East Asia (International)</div>
+        <div class="node proc-cc"><span class="hl-cc">RM <span data-cfg="nightstop_sea">420</span></span> per night stop</div>
+      </div>
+      <div class="branch">
+        <div class="branch-arrow cc-arr"></div>
+        <div class="branch-label cc-lbl">Other Destination</div>
+        <div class="node proc-cc">Refer <span class="hl-cc">Night Stop Allowance Table</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-title cc-title2">GROUND CLASS &mdash; Cabin Crew Instructor</div>
+  <div class="section-body cc-body">
+    <div class="flow">
+      <div class="node start-cc">CC INSTRUCTOR CONDUCTS A GROUND CLASS</div>
+      <div class="arrow cc-arr"></div>
+      <div class="node proc-cc"><span class="hl-cc">RM <span data-cfg="class_cc">300</span></span> per class</div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-title cc-title">OFFICE DUTY &mdash; Cabin Crew</div>
+  <div class="section-body cc-body">
+    <div class="flow">
+      <div class="node start-cc">CABIN CREW ON OFFICE DUTY</div>
+      <div class="arrow cc-arr"></div>
+      <div class="node proc-cc">
+        Flat rate: <span class="hl-cc">RM <span data-cfg="office_cc">300</span> / day</span><br><br>
+        Max claimable: <span class="hl-cc"><span data-cfg="cc_max_days">8</span> days</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div>
+</div><!-- /ccTab -->
+
+<!-- ============================================================ -->
+<!-- BOTH (FC & CC) TAB -->
+<!-- ============================================================ -->
+<div id="bothTab" class="tab-content">
+<div class="flow-container">
+
+<div class="section">
+  <div class="section-title both-title">FLYING DUTY ALLOWANCE &mdash; Both FC &amp; CC</div>
+  <div class="section-body both-body">
+    <div class="flow">
+      <div class="node start-both">CREW MEMBER COMPLETES A FLIGHT DUTY</div>
+      <div class="arrow both-arr"></div>
+      <div class="node decision-both">Is crew member FLIGHT CREW or CABIN CREW?</div>
+    </div>
+    <div class="branches" style="margin-top:14px;">
+      <div class="branch">
+        <div class="branch-arrow fc-arr"></div>
+        <div class="branch-label fc-lbl">Flight Crew</div>
+        <div class="node proc-fc">
+          <table class="rate-table">
+            <tr><th class="fc-th">Rank</th><th class="fc-th" style="text-align:right">Rate / hr</th></tr>
+            <tr><td>DFE / FI / Captain</td><td class="amt amt-fc">RM <span class="pa1-val" data-key="captain">270</span></td></tr>
+            <tr><td>First Officer (FO)</td><td class="amt amt-fc">RM <span class="pa1-val" data-key="fo">155</span></td></tr>
+            <tr><td>Second Officer (SO)</td><td class="amt amt-fc">RM <span class="pa1-val" data-key="so">90</span></td></tr>
+          </table>
+        </div>
+      </div>
+      <div class="branch">
+        <div class="branch-arrow cc-arr"></div>
+        <div class="branch-label cc-lbl">Cabin Crew</div>
+        <div class="node proc-cc">
+          <table class="rate-table">
+            <tr><th class="cc-th">Rank</th><th class="cc-th" style="text-align:right">&lt; 80 hrs</th><th class="cc-th" style="text-align:right">&ge; 80 hrs</th></tr>
+            <tr><td>IFS / ICC</td><td class="amt amt-cc">RM <span class="pa1-val" data-key="icc">49</span>/hr</td><td class="amt amt-cc">RM <span class="pa1-val" data-key="icc_above">59</span>/hr</td></tr>
+            <tr><td>CC</td><td class="amt amt-cc">RM <span class="pa1-val" data-key="cc">44</span>/hr</td><td class="amt amt-cc">RM <span class="pa1-val" data-key="cc_above">50</span>/hr</td></tr>
+          </table>
+          <div class="branch-arrow cc-arr"></div>
+          <div class="node decision-cc" style="margin-bottom:10px;">Is IFS assigned as Inflight Checker?</div>
+          <div class="branch-arrow cc-arr"></div>
+          <div class="node proc-cc">
+            <strong>Yes &mdash;</strong> Additional <span class="hl-cc">1 hour block time</span> added to the sector<br>
+            = <strong>+1 hour PA1</strong> at IFS rate per sector checked
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-title both-title2">PAXING (PA1) &mdash; Both FC &amp; CC</div>
+  <div class="section-body both-body">
+    <div class="flow">
+      <div class="node start-both">CREW MEMBER ASSIGNED A PAXING SECTOR</div>
+      <div class="arrow both-arr"></div>
+      <div class="node proc-both" style="max-width:620px;">
+        <strong>PA1</strong> = Productivity Allowance (PA) + Productivity Incentive (PI)
+      </div>
+      <div class="arrow both-arr"></div>
+    </div>
+    <table class="rate-table" style="max-width:460px; margin:0 auto;">
+      <tr><th class="both-th">Rank / Position</th><th class="both-th" style="text-align:right">PA1 Rate</th></tr>
+      <tr><td>Captain</td><td class="amt amt-both">RM <span class="pa1-val" data-key="captain">270</span></td></tr>
+      <tr><td>FO</td><td class="amt amt-both">RM <span class="pa1-val" data-key="fo">155</span></td></tr>
+      <tr><td>SO</td><td class="amt amt-both">RM <span class="pa1-val" data-key="so">90</span></td></tr>
+      <tr><td>IFS / ICC</td><td class="amt amt-both">RM <span class="pa1-val" data-key="icc">49</span></td></tr>
+      <tr><td>CC</td><td class="amt amt-both">RM <span class="pa1-val" data-key="cc">44</span></td></tr>
+    </table>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-title both-title">DIVERSION &amp; AIR TURN BACK (ATB)</div>
+  <div class="section-body both-body">
+    <div class="flow">
+      <div class="node start-both">FLIGHT DIVERTS OR PERFORMS AIR TURN BACK</div>
+      <div class="arrow both-arr"></div>
+      <div class="node proc-both">
+        Pay = <span class="hl-both">Actual hours</span> of the diversion or ATB<br>
+        at the crew member's applicable flying duty rate
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-title both-title2">EXTENDED FLIGHT DUTY PERIOD (FDP)</div>
+  <div class="section-body both-body">
+    <div class="flow">
+      <div class="node start-both">FDP EXCEEDS PLANNED LIMIT</div>
+      <div class="arrow both-arr"></div>
+      <div class="node proc-both" style="max-width:640px;">
+        Extended hours <strong>rounded UP to the nearest full hour</strong>
+      </div>
+      <div class="arrow both-arr"></div>
+      <div class="node decision-both">Is crew member Cabin Crew?</div>
+    </div>
+    <div class="branches" style="margin-top:14px;">
+      <div class="branch">
+        <div class="branch-arrow fc-arr"></div>
+        <div class="branch-label fc-lbl">Flight Crew</div>
+        <div class="node proc-fc">Pay from the moment FDP limit is exceeded</div>
+      </div>
+      <div class="branch">
+        <div class="branch-arrow cc-arr"></div>
+        <div class="branch-label cc-lbl">Cabin Crew</div>
+        <div class="node proc-cc">
+          CC FDP Ext = FC FDP Ext <strong>&minus; 1 hour</strong><br>
+          Payment starts at <span class="hl-cc">1h 01m</span> past FC limit<br>
+          <em>If negative &rarr; N/A</em>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-title both-title">RETURN TO CHOCK</div>
+  <div class="section-body both-body">
+    <div class="flow">
+      <div class="node start-both">AIRCRAFT RETURNS TO CHOCK</div>
+      <div class="arrow both-arr"></div>
+      <div class="node proc-both">
+        Both FC &amp; CC paid at <span class="hl-both">actual hours</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-title both-title">NIGHT STOP</div>
+  <div class="section-body both-body">
+    <div class="flow">
+      <div class="node start-both">CREW MEMBER ON NIGHT STOP</div>
+      <div class="arrow both-arr"></div>
+      <div class="node proc-both" style="max-width:620px;">
+        <strong>Night Stop Definition:</strong><br>
+        Crosses <span class="hl-both">one local night</span> OR whenever the company provides a hotel for a given period
+      </div>
+      <div class="arrow both-arr"></div>
+      <div class="node decision-both">Where is the night stop?</div>
+    </div>
+    <div class="branches" style="margin-top:14px;">
+      <div class="branch">
+        <div class="branch-arrow both-arr"></div>
+        <div class="branch-label both-lbl">Malaysia (Domestic)</div>
+        <div class="node proc-both"><span class="hl-both">RM <span data-cfg="nightstop_my">130</span></span> per night stop</div>
+      </div>
+      <div class="branch">
+        <div class="branch-arrow both-arr"></div>
+        <div class="branch-label both-lbl">South East Asia (International)</div>
+        <div class="node proc-both"><span class="hl-both">RM <span data-cfg="nightstop_sea">420</span></span> per night stop</div>
+      </div>
+      <div class="branch">
+        <div class="branch-arrow both-arr"></div>
+        <div class="branch-label both-lbl">Other Destination</div>
+        <div class="node proc-both">Refer <span class="hl-both">Night Stop Allowance Table</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-title both-title2">GROUND CLASS</div>
+  <div class="section-body both-body">
+    <div class="flow">
+      <div class="node start-both">INSTRUCTOR CONDUCTS A GROUND CLASS</div>
+      <div class="arrow both-arr"></div>
+      <div class="node decision-both">Flight Crew or Cabin Crew instructor?</div>
+    </div>
+    <div class="branches" style="margin-top:14px;">
+      <div class="branch">
+        <div class="branch-arrow fc-arr"></div>
+        <div class="branch-label fc-lbl">FC Instructor</div>
+        <div class="node proc-fc"><span class="hl-fc">RM <span data-cfg="class_fc">700</span></span> / class</div>
+      </div>
+      <div class="branch">
+        <div class="branch-arrow cc-arr"></div>
+        <div class="branch-label cc-lbl">CC Instructor</div>
+        <div class="node proc-cc"><span class="hl-cc">RM <span data-cfg="class_cc">300</span></span> / class</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-title both-title">OFFICE DUTY</div>
+  <div class="section-body both-body">
+    <div class="flow">
+      <div class="node start-both">CREW MEMBER ON OFFICE DUTY</div>
+      <div class="arrow both-arr"></div>
+      <div class="node decision-both">Flight Crew or Cabin Crew?</div>
+    </div>
+    <div class="branches" style="margin-top:14px;">
+      <div class="branch">
+        <div class="branch-arrow fc-arr"></div>
+        <div class="branch-label fc-lbl">Flight Crew</div>
+        <div class="node proc-fc">
+          PA1 &times; 4 hrs/day &bull; Max <span class="hl-fc"><span data-cfg="fc_max_days">7</span> days</span>
+        </div>
+      </div>
+      <div class="branch">
+        <div class="branch-arrow cc-arr"></div>
+        <div class="branch-label cc-lbl">Cabin Crew</div>
+        <div class="node proc-cc">
+          RM <span data-cfg="office_cc">300</span>/day &bull; Max <span class="hl-cc"><span data-cfg="cc_max_days">8</span> days</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div>
+</div><!-- /bothTab -->
+
+<!-- ============================================================ -->
+<!-- SETTINGS TAB -->
+<!-- ============================================================ -->
+<div id="settingsTab" class="tab-content">
+  <h2 style="font-size:1.4rem; color:var(--fc); margin-bottom:6px;">Allowance Rate Settings</h2>
+  <p style="font-size:0.95rem; color:var(--mid); margin-bottom:20px;">
+    Adjust allowance rates below. Changes are saved to your browser's local storage and persist across sessions. All values in <strong>RM</strong>.
+  </p>
+  <div class="settings-grid">
+    <div class="settings-group sg-fc">
+      <h3>Flight Crew PA1</h3>
+      <div class="settings-row"><label>Captain / DFE / FI</label><input type="number" id="set_captain" min="0" step="1"></div>
+      <div class="settings-row"><label>First Officer (FO)</label><input type="number" id="set_fo" min="0" step="1"></div>
+      <div class="settings-row"><label>Second Officer (SO)</label><input type="number" id="set_so" min="0" step="1"></div>
+    </div>
+    <div class="settings-group sg-cc">
+      <h3>Cabin Crew PA1</h3>
+      <div class="settings-row"><label>IFS / ICC (&lt; 80 hrs)</label><input type="number" id="set_icc" min="0" step="1"></div>
+      <div class="settings-row"><label>IFS / ICC (&ge; 80 hrs)</label><input type="number" id="set_icc_above" min="0" step="1"></div>
+      <div class="settings-row"><label>Cabin Crew (&lt; 80 hrs)</label><input type="number" id="set_cc" min="0" step="1"></div>
+      <div class="settings-row"><label>Cabin Crew (&ge; 80 hrs)</label><input type="number" id="set_cc_above" min="0" step="1"></div>
+    </div>
+  </div>
+  <div class="settings-grid" style="margin-top:18px;">
+    <div class="settings-group sg-fc">
+      <h3>Simulator Allowance</h3>
+      <div class="settings-row"><label>DFE Conducting Extra (per hr)</label><input type="number" id="set_sim_dfe_extra" min="0" step="1"></div>
+      <div class="settings-row"><label>FI Conducting Extra (per hr)</label><input type="number" id="set_sim_fi_extra" min="0" step="1"></div>
+      <div class="settings-row"><label>Trainee Flat (All roles, per session)</label><input type="number" id="set_sim_trainee_flat" min="0" step="1"></div>
+    </div>
+    <div class="settings-group sg-fc">
+      <h3>Line Training / Check / Endorsement / Route Qual</h3>
+      <div class="settings-row"><label>DFE Conducting Extra (per hr)</label><input type="number" id="set_line_dfe_extra" min="0" step="1"></div>
+      <div class="settings-row"><label>FI Conducting Extra (per hr)</label><input type="number" id="set_line_fi_extra" min="0" step="1"></div>
+    </div>
+    <div class="settings-group" style="border-left:4px solid var(--both); background:var(--both-surface);">
+      <h3 style="color:var(--both);">Night Stop Allowance</h3>
+      <div class="settings-row"><label>Malaysia (Domestic)</label><input type="number" id="set_nightstop_my" min="0" step="1"></div>
+      <div class="settings-row"><label>South East Asia (Intl)</label><input type="number" id="set_nightstop_sea" min="0" step="1"></div>
+    </div>
+    <div class="settings-group" style="border-left:4px solid var(--cc); background:var(--cc-surface);">
+      <h3 style="color:var(--cc);">Layover Allowance</h3>
+      <div class="settings-row"><label>Layover (&gt; 3 hrs)</label><input type="number" id="set_layover" min="0" step="1"></div>
+    </div>
+  </div>
+  <div class="settings-grid" style="margin-top:18px;">
+    <div class="settings-group" style="border-left:4px solid var(--both); background:var(--both-surface);">
+      <h3 style="color:var(--both);">Ground Class Allowance</h3>
+      <div class="settings-row"><label>FC Instructor (per class)</label><input type="number" id="set_class_fc" min="0" step="1"></div>
+      <div class="settings-row"><label>CC Instructor (per class)</label><input type="number" id="set_class_cc" min="0" step="1"></div>
+    </div>
+    <div class="settings-group" style="border-left:4px solid var(--both); background:var(--both-surface);">
+      <h3 style="color:var(--both);">Office Duty</h3>
+      <div class="settings-row"><label>CC Office Duty (per day)</label><input type="number" id="set_office_cc" min="0" step="1"></div>
+      <div class="settings-row"><label>FC Max Days Claimable</label><input type="number" id="set_fc_max_days" min="1" step="1"></div>
+      <div class="settings-row"><label>CC Max Days Claimable</label><input type="number" id="set_cc_max_days" min="1" step="1"></div>
+    </div>
+  </div>
+  <div class="btn-group">
+    <button class="btn btn-reset" onclick="resetDefaults()">Reset to Defaults</button>
+    <button class="btn btn-save" onclick="saveSettings()">Save &amp; Apply</button>
+    <button class="btn btn-pdf" onclick="downloadPDF()">&#128196; Download as PDF</button>
+  </div>
+</div>
+
+<div class="save-toast" id="toast">Settings saved and applied.</div>
+
+<footer style="text-align:center; font-size:0.85rem; color:var(--mid); margin-top:30px; padding-bottom:20px;">
+  Crew Allowance Process Manual &mdash; April 2026 &mdash; For Internal Use Only
+</footer>
+
+<script>
+const DEFAULTS = {
+  captain: 270, fo: 155, so: 90,
+  icc: 49, icc_above: 59, cc: 44, cc_above: 50,
+  sim_dfe_extra: 150, sim_fi_extra: 100, sim_trainee_flat: 100,
+  line_dfe_extra: 150, line_fi_extra: 100,
+  nightstop_my: 130, nightstop_sea: 420,
+  layover: 100,
+  class_fc: 700, class_cc: 300,
+  office_cc: 300, fc_max_days: 7, cc_max_days: 8
+};
+const STORAGE_KEY = 'crewAllowancePA1';
+const TAB_MAP = { all:'allTab', fc:'fcTab', cc:'ccTab', both:'bothTab', settings:'settingsTab' };
+
+function getSettings() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const p = JSON.parse(raw);
+      for (const k of Object.keys(DEFAULTS)) {
+        if (typeof p[k] !== 'number' || p[k] < 0) return { ...DEFAULTS };
+      }
+      return p;
+    }
+  } catch (e) {}
+  return { ...DEFAULTS };
+}
+
+function applyToPage(s) {
+  document.querySelectorAll('.pa1-val').forEach(el => {
+    const key = el.getAttribute('data-key');
+    if (key && s[key] !== undefined) el.textContent = s[key];
+  });
+  document.querySelectorAll('[data-office]').forEach(el => {
+    const key = el.getAttribute('data-office');
+    if (key && s[key] !== undefined) el.textContent = 'RM ' + (s[key] * 4).toLocaleString();
+  });
+  document.querySelectorAll('[data-sumoffice]').forEach(el => {
+    const key = el.getAttribute('data-sumoffice');
+    if (key && s[key] !== undefined) el.textContent = (s[key] * 4).toLocaleString() + '/day';
+  });
+  document.querySelectorAll('[data-cfg]').forEach(el => {
+    const key = el.getAttribute('data-cfg');
+    if (key && s[key] !== undefined) el.textContent = s[key];
+  });
+  for (const k of Object.keys(DEFAULTS)) {
+    const inp = document.getElementById('set_' + k);
+    if (inp) inp.value = s[k];
+  }
+}
+
+function saveSettings() {
+  const s = {};
+  for (const k of Object.keys(DEFAULTS)) {
+    const inp = document.getElementById('set_' + k);
+    const v = parseInt(inp.value, 10);
+    s[k] = isNaN(v) || v < 0 ? DEFAULTS[k] : v;
+  }
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(s));
+  applyToPage(s);
+  const toast = document.getElementById('toast');
+  toast.style.display = 'block';
+  setTimeout(() => { toast.style.display = 'none'; }, 2200);
+}
+
+function resetDefaults() {
+  localStorage.removeItem(STORAGE_KEY);
+  applyToPage({ ...DEFAULTS });
+}
+
+function switchTab(name) {
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  const tabEl = document.getElementById(TAB_MAP[name]);
+  if (tabEl) tabEl.classList.add('active');
+  const btns = document.querySelectorAll('.tab-btn');
+  const idx = { all:0, fc:1, cc:2, both:3, settings:4 };
+  if (btns[idx[name]]) btns[idx[name]].classList.add('active');
+}
+
+/* Night mode */
+function toggleNight() {
+  document.body.classList.toggle('night-mode');
+  const on = document.body.classList.contains('night-mode');
+  localStorage.setItem('crewAllowanceNight', on ? '1' : '0');
+  document.getElementById('nightToggle').innerHTML = on ? '&#9788; Light' : '&#9790; Night';
+}
+(function() {
+  if (localStorage.getItem('crewAllowanceNight') === '1') {
+    document.body.classList.add('night-mode');
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('nightToggle').innerHTML = '&#9788; Light';
+    });
+  }
+})();
+
+/* PDF download */
+function downloadPDF() {
+  const header = document.querySelector('.header-wrap');
+  const legend = document.querySelector('.legend');
+  const allTab = document.getElementById('allTab');
+  if (!header || !allTab) { alert('Content not found.'); return; }
+
+  const printWin = window.open('', '_blank');
+  const styles = document.querySelector('style').outerHTML;
+
+  /* Clone and clean for PDF */
+  const hClone = header.cloneNode(true);
+  const nightBtn = hClone.querySelector('.night-toggle');
+  if (nightBtn) nightBtn.remove();
+
+  const lClone = legend ? legend.cloneNode(true) : '';
+  const tClone = allTab.cloneNode(true);
+  tClone.style.display = 'block';
+  tClone.style.border = 'none';
+
+  printWin.document.write('<!DOCTYPE html><html><head><meta charset="UTF-8">');
+  printWin.document.write('<title>Crew Allowance Process Manual</title>');
+  printWin.document.write(styles);
+  printWin.document.write('<style>');
+  printWin.document.write('body{padding:16px;} .tab-bar{display:none;} .section{page-break-inside:avoid;}');
+  printWin.document.write('@media print{body{padding:10px;} .section{page-break-inside:avoid;}}');
+  printWin.document.write('</style></head><body>');
+  printWin.document.write(hClone.outerHTML);
+  if (lClone) printWin.document.write(lClone.outerHTML || '');
+  printWin.document.write(tClone.outerHTML);
+  printWin.document.write('<footer style="text-align:center;font-size:0.85rem;color:#556;margin-top:30px;">');
+  printWin.document.write('Crew Allowance Process Manual &mdash; April 2026 &mdash; For Internal Use Only</footer>');
+  printWin.document.write('</body></html>');
+  printWin.document.close();
+
+  /* Apply night mode if active */
+  if (document.body.classList.contains('night-mode')) {
+    printWin.document.body.classList.add('night-mode');
+  }
+
+  setTimeout(() => { printWin.print(); }, 600);
+}
+
+document.addEventListener('DOMContentLoaded', () => { applyToPage(getSettings()); });
+</script>
+
+</body>
+</html>
